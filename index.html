@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MAGRI GYM | Foco • Disciplina • Resultados | Cosmorama-SP</title>
+  <meta name="description" content="Academia MAGRI GYM em Cosmorama-SP. O ápice do treinamento de alta performance, equipamentos de elite e ambiente VIP exclusivo. Foco • Disciplina • Resultados.">
+  <meta name="keywords" content="MAGRI GYM, Cosmorama SP, academia Cosmorama, treino VIP, alta performance, musculação, personal trainer">
+  
+  <!-- Favicon Logo -->
+  <link rel="icon" type="image/png" href="assets/images/magri-official-logo.png">
+  <link rel="shortcut icon" type="image/png" href="assets/images/magri-official-logo.png">
+  <link rel="apple-touch-icon" href="assets/images/magri-official-logo.png">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@400;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Particle Background Canvas -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- Mouse Following Spotlight -->
+  <div class="spotlight-glow"></div>
+
+  <!-- HEADER / NAVBAR -->
+  <header class="header-nav">
+    <div class="container nav-container">
+      <a href="#hero" class="brand-logo">
+        <img src="assets/images/magri-official-logo.png" alt="MAGRI GYM Logo Oficial" class="brand-logo-img">
+        <div class="logo-text-wrapper">
+          <div class="logo-text">MAGRI <span>GYM</span></div>
+          <div class="logo-slogan">FOCO • DISCIPLINA • RESULTADOS</div>
+        </div>
+      </a>
+
+      <nav class="nav-menu">
+        <a href="#hero" class="nav-link active">Início</a>
+        <a href="#about" class="nav-link">Sobre</a>
+        <a href="#programs" class="nav-link">Modalidades</a>
+        <a href="#why-us" class="nav-link">Diferenciais</a>
+        <a href="#trainers" class="nav-link">Treinadores</a>
+        <a href="#gallery" class="nav-link">Galeria</a>
+        <a href="#pricing" class="nav-link">Planos</a>
+        <a href="#contact" class="nav-link">Contato</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-primary trigger-join">
+          <i class="fas fa-bolt"></i> Garanta sua Vaga
+        </button>
+        <button class="mobile-toggle" aria-label="Abrir Menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE NAVIGATION DRAWER OVERLAY -->
+  <div class="drawer-overlay"></div>
+
+  <!-- MOBILE NAVIGATION DRAWER -->
+  <div class="mobile-drawer">
+    <div class="drawer-header">
+      <a href="#hero" class="brand-logo">
+        <img src="assets/images/magri-official-logo.png" alt="MAGRI GYM Logo Oficial" class="brand-logo-img">
+        <div class="logo-text-wrapper">
+          <div class="logo-text">MAGRI <span>GYM</span></div>
+          <div class="logo-slogan">FOCO • DISCIPLINA</div>
+        </div>
+      </a>
+      <button class="drawer-close" aria-label="Fechar Drawer">&times;</button>
+    </div>
+
+    <ul class="drawer-menu">
+      <li><a href="#hero" class="nav-link"><i class="fas fa-home"></i> Início</a></li>
+      <li><a href="#about" class="nav-link"><i class="fas fa-info-circle"></i> Sobre</a></li>
+      <li><a href="#programs" class="nav-link"><i class="fas fa-dumbbell"></i> Modalidades</a></li>
+      <li><a href="#why-us" class="nav-link"><i class="fas fa-star"></i> Diferenciais</a></li>
+      <li><a href="#trainers" class="nav-link"><i class="fas fa-user-ninja"></i> Treinadores</a></li>
+      <li><a href="#gallery" class="nav-link"><i class="fas fa-images"></i> Galeria</a></li>
+      <li><a href="#pricing" class="nav-link"><i class="fas fa-tags"></i> Planos</a></li>
+      <li><a href="#contact" class="nav-link"><i class="fas fa-envelope"></i> Contato</a></li>
+    </ul>
+
+    <div class="drawer-footer">
+      <button class="btn btn-primary trigger-join" style="width: 100%; white-space: nowrap;">
+        <i class="fas fa-bolt"></i> Garanta sua Vaga
+      </button>
+    </div>
+  </div>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <h1 class="hero-title">
+            TRANSFORME <br>
+            SEU CORPO NA <br>
+            <span class="highlight-line">MAGRI GYM</span>
+          </h1>
+          <p class="hero-subtitle">
+            O novo templo da alta performance física em Cosmorama-SP. Estrutura ultra-moderna, equipamentos de última geração e acompanhamento profissional focado em <strong>FOCO • DISCIPLINA • RESULTADOS</strong>.
+          </p>
+          <div class="hero-cta-group">
+            <button class="btn btn-primary trigger-join">
+              <i class="fas fa-rocket"></i> Pré-Matrícula VIP
+            </button>
+            <a href="#pricing" class="btn btn-glass">
+              Ver Planos Fundadores <i class="fas fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual-wrapper">
+          <div class="hero-glow-bg"></div>
+          <div class="hero-image-frame">
+            <img src="assets/images/magrigym.png" alt="MAGRI GYM" loading="eager">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE A MAGRI GYM SECTION -->
+    <section id="about" class="about-section">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-content">
+            <div class="section-tag">NOSSA HISTÓRIA & PROPÓSITO</div>
+            <h2>O NOVO TEMPLO DA ALTA PERFORMANCE EM COSMORAMA-SP</h2>
+            <p class="about-lead">
+              A <strong>MAGRI GYM</strong> nasceu com a missão de revolucionar a experiência fitness na região. Combinamos arquitetura luxuosa no conceito <em>Obsidian & Gold</em>, equipamentos de biomecânica perfeita e um ambiente exclusivo feito para quem busca resultados de verdade.
+            </p>
+            <p class="about-text">
+              Cada detalhe do nosso espaço foi projetado para inspirar superação diária. Aqui, você não encontra apenas uma academia, mas uma comunidade guiada por três pilares inegociáveis: <strong>FOCO, DISCIPLINA e RESULTADOS</strong>.
+            </p>
+            <div class="about-highlights">
+              <div class="about-highlight-item">
+                <i class="fas fa-gem"></i>
+                <div>
+                  <h5>Estrutura Boutique</h5>
+                  <p>Ambiente climatizado, iluminação LED cênica e som ambiente de alta fidelidade.</p>
+                </div>
+              </div>
+              <div class="about-highlight-item">
+                <i class="fas fa-dumbbell"></i>
+                <div>
+                  <h5>Equipamentos de Elite</h5>
+                  <p>Maquinário moderno com biomecânica avançada para isolamento e segurança articular.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="about-visual">
+            <img src="assets/images/gallery-gym-new.png" alt="Instalações MAGRI GYM" class="about-img">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATISTICS SECTION -->
+    <section id="stats" class="stats-section">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-number" data-target="5900+">0</div>
+            <div class="stat-label">Seguidores no Instagram</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" data-target="100%">100%</div>
+            <div class="stat-label">Equipamentos de Elite</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" data-target="10+">0</div>
+            <div class="stat-label">Treinadores Certificados</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" data-target="24/7">24/7</div>
+            <div class="stat-label">Foco & Disciplina</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROGRAMS SECTION -->
+    <section id="programs" class="programs-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">MODALIDADES</div>
+          <h2>NOSSOS PROGRAMAS DE TREINO</h2>
+          <p>Sistemas de treino projetados cientificamente para potencializar sua evolução corporal.</p>
+        </div>
+
+        <div class="programs-grid">
+          <!-- Program 1 -->
+          <div class="program-card">
+            <img src="assets/images/program-strength.png" alt="Musculação e Força">
+            <div class="program-overlay">
+              <span class="program-tag">FORÇA & HIPERTROFIA</span>
+              <h3 class="program-title">Musculação de Alta Performance</h3>
+              <p class="program-desc">Treinamento com cargas e biomecânica avançada para ganho de massa magra e densidade muscular.</p>
+              <div class="program-action">Saiba Mais <i class="fas fa-chevron-right"></i></div>
+            </div>
+          </div>
+
+          <!-- Program 2 -->
+          <div class="program-card">
+            <img src="assets/images/program-bodybuilding.png" alt="Bodybuilding">
+            <div class="program-overlay">
+              <span class="program-tag">ESCULPINDO O SHAPE</span>
+              <h3 class="program-title">Bodybuilding Pro</h3>
+              <p class="program-desc">Rotinas focadas em simetria, definição muscular extrema e isolamento de grupos musculares.</p>
+              <div class="program-action">Saiba Mais <i class="fas fa-chevron-right"></i></div>
+            </div>
+          </div>
+
+          <!-- Program 3 -->
+          <div class="program-card">
+            <img src="assets/images/program-crossfit.png" alt="Treinamento Funcional">
+            <div class="program-overlay">
+              <span class="program-tag">RESISTÊNCIA & CONDICIONAMENTO</span>
+              <h3 class="program-title">Cross & Funcional</h3>
+              <p class="program-desc">Circuitos metabólicos intensos para acelerar o gasto calórico e desenvolver agilidade e resistência.</p>
+              <div class="program-action">Saiba Mais <i class="fas fa-chevron-right"></i></div>
+            </div>
+          </div>
+
+          <!-- Program 4 -->
+          <div class="program-card">
+            <img src="assets/images/program-functional.png" alt="Performance Atlética">
+            <div class="program-overlay">
+              <span class="program-tag">MOBILIDADE & CORE</span>
+              <h3 class="program-title">Performance & Cordas</h3>
+              <p class="program-desc">Treinamento dinâmico de estabilização de core, potências rotacionais e mobilidade articular.</p>
+              <div class="program-action">Saiba Mais <i class="fas fa-chevron-right"></i></div>
+            </div>
+          </div>
+
+          <!-- Program 5 -->
+          <div class="program-card">
+            <img src="assets/images/program-bodybuilding.png" alt="Cardio e Emagrecimento">
+            <div class="program-overlay">
+              <span class="program-tag">CARDIO & QUEIMA FAT</span>
+              <h3 class="program-title">HIIT Cardio Suite</h3>
+              <p class="program-desc">Esteiras de ponta e monitores de frequência cardíaca para queima acelerada de gordura corporal.</p>
+              <div class="program-action">Saiba Mais <i class="fas fa-chevron-right"></i></div>
+            </div>
+          </div>
+
+          <!-- Program 6 -->
+          <div class="program-card">
+            <img src="assets/images/program-strength.png" alt="Emagrecimento Consciente">
+            <div class="program-overlay">
+              <span class="program-tag">METABOLISMO & SAÚDE</span>
+              <h3 class="program-title">Protocolo Emagrecimento</h3>
+              <p class="program-desc">Combinação de treinos resistidos e plano nutricional para transformar a sua composição corporal.</p>
+              <div class="program-action">Saiba Mais <i class="fas fa-chevron-right"></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MEMBERSHIP BANNER -->
+    <section class="membership-banner-section">
+      <div class="container">
+        <div class="membership-banner">
+          <div class="banner-visual">
+            <img src="assets/images/membership-banner.png" alt="Lançamento MAGRI GYM">
+            <div class="discount-badge">50% OFF</div>
+          </div>
+          <div class="banner-content">
+            <div class="section-tag"><i class="fas fa-fire"></i> LOTE FUNDADOR - PRÉ-INSCRIÇÃO</div>
+            <h2>PRÉ-MATRÍCULA COM <span class="text-gradient">50% DE DESCONTO</span> NOS PRIMEROS MESES</h2>
+            <p>Seja um dos primeiros membros VIP da MAGRI GYM Cosmorama. Garanta condições exclusivas de inauguração e brindes de boas-vindas.</p>
+            <div class="banner-buttons">
+              <button class="btn btn-primary trigger-join">
+                <i class="fas fa-crown"></i> Quero Ser Membro VIP
+              </button>
+              <button class="btn btn-glass trigger-tour">
+                <i class="fas fa-calendar-check"></i> Agendar Visita às Obras
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY CHOOSE US -->
+    <section id="why-us" class="features-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">POR QUE A MAGRI GYM</div>
+          <h2>DIFERENCIAIS EXCLUSIVOS</h2>
+          <p>Um padrão inigualável de qualidade, estrutura e acompanhamento.</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon-wrapper">
+              <i class="fas fa-dumbbell"></i>
+            </div>
+            <h3>Equipamentos Biomecânicos</h3>
+            <p>Maquinário moderno importado com biomecânica perfeita para proteger suas articulações e isolar a musculatura.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon-wrapper">
+              <i class="fas fa-user-ninja"></i>
+            </div>
+            <h3>Treinadores Qualificados</h3>
+            <p>Equipe técnica capacitada para prescrever treinos personalizados de acordo com o seu objetivo.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon-wrapper">
+              <i class="fas fa-bullseye"></i>
+            </div>
+            <h3>Foco em Resultados</h3>
+            <p>Avaliações periódicas para mensurar seus ganhos de massa e redução de percentual de gordura.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon-wrapper">
+              <i class="fas fa-heartbeat"></i>
+            </div>
+            <h3>Ambiente Climatizado & VIP</h3>
+            <p>Espaço amplo, som ambiente motivacional, climatização constante e infraestrutura de alto nível.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon-wrapper">
+              <i class="fas fa-map-marker-alt"></i>
+            </div>
+            <h3>Localização Privilegiada</h3>
+            <p>No coração de Cosmorama-SP, com acesso fácil e estacionamento conveniente para os membros.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon-wrapper">
+              <i class="fab fa-instagram"></i>
+            </div>
+            <h3>Comunidade Engajada</h3>
+            <p>Mais de 5.900 apoiadores e futuros membros acompanhando diariamente no Instagram @magrigym.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRAINERS SECTION -->
+    <section id="trainers" class="trainers-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">NOSSA EQUIPE</div>
+          <h2>TREINADORES & ESPECIALISTAS</h2>
+          <p>Profissionais prontos para guiar sua jornada rumo ao melhor shape da sua vida.</p>
+        </div>
+
+        <div class="trainers-grid">
+          <!-- Trainer 1 -->
+          <div class="trainer-card">
+            <div class="trainer-img-wrapper">
+              <img src="assets/images/trainer-1.png" alt="Treinador MAGRI">
+              <div class="trainer-socials">
+                <a href="https://www.instagram.com/magrigym/" target="_blank" class="social-btn"><i class="fab fa-instagram"></i></a>
+              </div>
+            </div>
+            <div class="trainer-info">
+              <h4 class="trainer-name">Marcos Vance</h4>
+              <div class="trainer-role">Head de Musculação & Força</div>
+            </div>
+          </div>
+
+          <!-- Trainer 2 -->
+          <div class="trainer-card">
+            <div class="trainer-img-wrapper">
+              <img src="assets/images/trainer-2.png" alt="Treinadora MAGRI">
+              <div class="trainer-socials">
+                <a href="https://www.instagram.com/magrigym/" target="_blank" class="social-btn"><i class="fab fa-instagram"></i></a>
+              </div>
+            </div>
+            <div class="trainer-info">
+              <h4 class="trainer-name">Elena Rostova</h4>
+              <div class="trainer-role">Especialista em Hipertrofia Feminina</div>
+            </div>
+          </div>
+
+          <!-- Trainer 3 -->
+          <div class="trainer-card">
+            <div class="trainer-img-wrapper">
+              <img src="assets/images/trainer-3.png" alt="Treinador MAGRI">
+              <div class="trainer-socials">
+                <a href="https://www.instagram.com/magrigym/" target="_blank" class="social-btn"><i class="fab fa-instagram"></i></a>
+              </div>
+            </div>
+            <div class="trainer-info">
+              <h4 class="trainer-name">Diego Sterling</h4>
+              <div class="trainer-role">Treinador de Condicionamento</div>
+            </div>
+          </div>
+
+          <!-- Trainer 4 -->
+          <div class="trainer-card">
+            <div class="trainer-img-wrapper">
+              <img src="assets/images/trainer-4-new.png" alt="Treinador MAGRI">
+              <div class="trainer-socials">
+                <a href="https://www.instagram.com/magrigym/" target="_blank" class="social-btn"><i class="fab fa-instagram"></i></a>
+              </div>
+            </div>
+            <div class="trainer-info">
+              <h4 class="trainer-name">Lucas Vance</h4>
+              <div class="trainer-role">Head Coach & Treinador Master</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MASONRY GALLERY SECTION -->
+    <section id="gallery" class="gallery-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">ESTRUTURA</div>
+          <h2>A EXPERIÊNCIA MAGRI GYM</h2>
+          <p>Conheça um pouco da atmosfera e dos equipamentos que estarão à sua disposição.</p>
+        </div>
+
+        <div class="gallery-filters">
+          <button class="filter-btn active" data-filter="all">Todos os Espaços</button>
+          <button class="filter-btn" data-filter="facilities">Instalações</button>
+          <button class="filter-btn" data-filter="equipment">Equipamentos</button>
+          <button class="filter-btn" data-filter="recovery">Área VIP</button>
+        </div>
+
+        <div class="gallery-grid">
+          <div class="gallery-item" data-category="equipment">
+            <img src="assets/images/program-strength.png" alt="Halteres e Pesos">
+            <div class="gallery-overlay">
+              <i class="fas fa-search-plus"></i>
+              <h4>Área de Peso Livre</h4>
+            </div>
+          </div>
+
+          <div class="gallery-item" data-category="facilities">
+            <img src="assets/images/gallery-gym-new.png" alt="Salão Principal">
+            <div class="gallery-overlay">
+              <i class="fas fa-search-plus"></i>
+              <h4>Salão Principal de Musculação</h4>
+            </div>
+          </div>
+
+          <div class="gallery-item" data-category="recovery">
+            <img src="assets/images/program-bodybuilding.png" alt="Espaço VIP">
+            <div class="gallery-overlay">
+              <i class="fas fa-search-plus"></i>
+              <h4>Espaço de Recuperação</h4>
+            </div>
+          </div>
+
+          <div class="gallery-item" data-category="facilities">
+            <img src="assets/images/program-crossfit.png" alt="Área Funcional">
+            <div class="gallery-overlay">
+              <i class="fas fa-search-plus"></i>
+              <h4>Pista de Funcional & Gramado</h4>
+            </div>
+          </div>
+
+          <div class="gallery-item" data-category="equipment">
+            <img src="assets/images/program-functional.png" alt="Esteiras e Cardios">
+            <div class="gallery-overlay">
+              <i class="fas fa-search-plus"></i>
+              <h4>Deck de Equipamentos Cardio</h4>
+            </div>
+          </div>
+
+          <div class="gallery-item" data-category="recovery">
+            <img src="assets/images/magrigym.png" alt="MAGRI GYM">
+            <div class="gallery-overlay">
+              <i class="fas fa-search-plus"></i>
+              <h4>Lounge & Recepção MAGRI GYM</h4>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section class="testimonials-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">DEPOIMENTOS</div>
+          <h2>O QUE DIZEM NOSSOS SEGUIDORES & MEMBROS</h2>
+          <p>Expectativa e entusiasmo da comunidade de Cosmorama-SP com a chegada da MAGRI GYM.</p>
+        </div>
+
+        <div class="testimonials-wrapper">
+          <div class="testimonials-track">
+            <!-- Slide 1 -->
+            <div class="testimonial-slide">
+              <div class="stars-rating">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+              </div>
+              <p class="testimonial-quote">"Cosmorama precisava de uma academia desse nível! Acompanho o progresso da obra no Instagram @magrigym todos os dias. A estrutura vai ser incrível!"</p>
+              <div class="member-profile">
+                <img src="assets/images/trainer-1.png" alt="Mateus Silva" class="member-avatar">
+                <div class="member-details">
+                  <h5>Mateus Silva</h5>
+                  <p>Futuro Membro VIP • Cosmorama</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="testimonial-slide">
+              <div class="stars-rating">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+              </div>
+              <p class="testimonial-quote">"O lema 'Foco • Disciplina • Resultados' é o diferencial. Dá pra ver o capricho em cada detalhe dos equipamentos e do espaço que estão construindo!"</p>
+              <div class="member-profile">
+                <img src="assets/images/trainer-2.png" alt="Camila Andrade" class="member-avatar">
+                <div class="member-details">
+                  <h5>Camila Andrade</h5>
+                  <p>Pré-Matriculada Lote Fundador</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="testimonial-slide">
+              <div class="stars-rating">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+              </div>
+              <p class="testimonial-quote">"Finalmente uma estrutura de alto padrão na região. Mal posso esperar pelo grande dia da inauguração!"</p>
+              <div class="member-profile">
+                <img src="assets/images/trainer-1.png" alt="Gabriel Santos" class="member-avatar">
+                <div class="member-details">
+                  <h5>Gabriel Santos</h5>
+                  <p>Atleta & Seguidor @magrigym</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="carousel-controls">
+            <span class="carousel-dot active"></span>
+            <span class="carousel-dot"></span>
+            <span class="carousel-dot"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING SECTION -->
+    <section id="pricing" class="pricing-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">PLANOS FUNDADORES</div>
+          <h2>PLANOS DE INAUGURAÇÃO</h2>
+          <p>Garanta condições exclusivas de pré-lançamento para os primeiros inscritos.</p>
+        </div>
+
+        <div class="pricing-toggle-container">
+          <span class="toggle-label active" id="label-monthly">Plano Mensal</span>
+          <div class="switch-track">
+            <div class="switch-thumb"></div>
+          </div>
+          <span class="toggle-label" id="label-annual">Plano Anual</span>
+          <span class="discount-pill">20% OFF Extra</span>
+        </div>
+
+        <div class="pricing-carousel-wrapper">
+          <div class="pricing-carousel-track">
+            <!-- Plan 1: Starter -->
+            <div class="pricing-card">
+              <h3 class="plan-name">Plano Fit</h3>
+              <div class="plan-price" id="price-starter">R$ 99<span>/mês</span></div>
+              <ul class="plan-features">
+                <li><i class="fas fa-check"></i> Acesso Livre à Musculação</li>
+                <li><i class="fas fa-check"></i> Armários Individuais</li>
+                <li><i class="fas fa-check"></i> Treinos Prescritos via App</li>
+                <li><i class="fas fa-check"></i> Avaliação Física Inicial</li>
+                <li class="disabled"><i class="fas fa-times"></i> Acesso 24/7 VIP</li>
+                <li class="disabled"><i class="fas fa-times"></i> Aulas em Grupo Exclusivas</li>
+              </ul>
+              <button class="btn btn-glass trigger-join" style="width: 100%; padding: 10px 16px;">Selecionar Fit</button>
+            </div>
+
+            <!-- Plan 2: Premium (Highlighted) -->
+            <div class="pricing-card popular">
+              <div class="popular-badge">MAIS POPULAR</div>
+              <h3 class="plan-name">Plano MAGRI VIP</h3>
+              <div class="plan-price" id="price-premium">R$ 149<span>/mês</span></div>
+              <ul class="plan-features">
+                <li><i class="fas fa-check"></i> Acesso Total & Ilimitado</li>
+                <li><i class="fas fa-check"></i> Todas as Aulas em Grupo</li>
+                <li><i class="fas fa-check"></i> 2 Sprints Guiados com Personal/Mês</li>
+                <li><i class="fas fa-check"></i> Bioimpedância Periódica Grátis</li>
+                <li><i class="fas fa-check"></i> Direito a 2 Convidados/Mês</li>
+                <li><i class="fas fa-check"></i> Camiseta Oficial MAGRI GYM</li>
+              </ul>
+              <button class="btn btn-primary trigger-join" style="width: 100%; padding: 10px 16px;">Garantir Plano VIP</button>
+            </div>
+
+            <!-- Plan 3: Elite -->
+            <div class="pricing-card">
+              <h3 class="plan-name">Plano Black Elite</h3>
+              <div class="plan-price" id="price-elite">R$ 229<span>/mês</span></div>
+              <ul class="plan-features">
+                <li><i class="fas fa-check"></i> Tudo do Plano MAGRI VIP</li>
+                <li><i class="fas fa-check"></i> Acompanhamento Nutricional</li>
+                <li><i class="fas fa-check"></i> Acesso Prioritário & Estacionamento</li>
+                <li><i class="fas fa-check"></i> Direito a 4 Convidados/Mês</li>
+                <li><i class="fas fa-check"></i> Kit Exclusivo MAGRI (Squeeze + Camisa)</li>
+              </ul>
+              <button class="btn btn-glass trigger-join" style="width: 100%; padding: 10px 16px;">Selecionar Elite</button>
+            </div>
+          </div>
+
+          <div class="pricing-carousel-controls">
+            <button class="pricing-btn-prev" aria-label="Anterior"><i class="fas fa-chevron-left"></i></button>
+            <div class="pricing-carousel-dots">
+              <span class="pricing-dot active"></span>
+              <span class="pricing-dot"></span>
+              <span class="pricing-dot"></span>
+            </div>
+            <button class="pricing-btn-next" aria-label="Próximo"><i class="fas fa-chevron-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="faq-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">DUVIDAS</div>
+          <h2>PERGUNTAS FREQUENTES</h2>
+          <p>Tira-dúvidas sobre o funcionamento e a inauguração da MAGRI GYM.</p>
+        </div>
+
+        <div class="faq-accordion">
+          <div class="faq-item active">
+            <div class="faq-header">
+              <h4>Onde a MAGRI GYM fica localizada?</h4>
+              <i class="fas fa-chevron-down faq-icon"></i>
+            </div>
+            <div class="faq-content">
+              A MAGRI GYM está sendo construída na cidade de Cosmorama - SP, em localização estratégica com fácil acesso para todos os moradores da cidade e região.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-header">
+              <h4>Qual o status atual da academia?</h4>
+              <i class="fas fa-chevron-down faq-icon"></i>
+            </div>
+            <div class="faq-content">
+              Atualmente a academia está em fase de construção 🚧 e montagem da estrutura de máquinas. Você pode acompanhar todas as atualizações dos bastidores no nosso Instagram oficial @magrigym.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-header">
+              <h4>Como funciona a pré-matrícula com desconto?</h4>
+              <i class="fas fa-chevron-down faq-icon"></i>
+            </div>
+            <div class="faq-content">
+              Ao preencher o formulário no site, você entra para a lista do Lote Fundador, garantindo 50% de desconto na mensalidade assim que a academia abrir oficialmente as portas.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-header">
+              <h4>Haverá acompanhamento de treinadores?</h4>
+              <i class="fas fa-chevron-down faq-icon"></i>
+            </div>
+            <div class="faq-content">
+              Sim! Todos os nossos alunos contam com a orientação constante da nossa equipe de professores na sala de musculação para montagem e acompanhamento de treinos.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="contact-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">FALE CONOSCO</div>
+          <h2>ENTRE EM CONTATO</h2>
+          <p>Acompanhe no Instagram ou fale diretamente com a nossa equipe.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info-card">
+            <div class="contact-item">
+              <div class="contact-item-icon">
+                <i class="fas fa-map-marker-alt"></i>
+              </div>
+              <div class="contact-item-text">
+                <h5>Localização Oficial</h5>
+                <p>Cosmorama - SP, Brasil</p>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-item-icon">
+                <i class="fab fa-instagram"></i>
+              </div>
+              <div class="contact-item-text">
+                <h5>Instagram Oficial</h5>
+                <p><a href="https://www.instagram.com/magrigym/" target="_blank" style="color: var(--secondary); text-decoration: none; font-weight: 700;">@magrigym</a> (5.930+ seguidores)</p>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-item-icon">
+                <i class="fas fa-bullseye"></i>
+              </div>
+              <div class="contact-item-text">
+                <h5>Slogan Oficial</h5>
+                <p><strong>FOCO • DISCIPLINA • RESULTADOS</strong></p>
+              </div>
+            </div>
+
+            <div class="contact-actions">
+              <a href="https://www.instagram.com/magrigym/" target="_blank" class="btn btn-primary">
+                <i class="fab fa-instagram"></i> Seguir no Instagram
+              </a>
+              <button class="btn btn-glass trigger-join">
+                Fazer Pré-Matrícula
+              </button>
+            </div>
+          </div>
+
+          <div class="map-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14902.392683935272!2d-49.7845112!3d-20.4716493!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94bd57c91a0c7765%3A0x7d0259b39a48be13!2sCosmorama%2C%20SP!5e0!3m2!1spt-BR!2sbr!4v1625000000000!5m2!1spt-BR!2sbr" allowfullscreen="" loading="lazy"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#hero" class="brand-logo">
+            <img src="assets/images/magri-official-logo.png" alt="MAGRI GYM Logo Oficial" class="brand-logo-img">
+            <div class="logo-text-wrapper">
+              <div class="logo-text">MAGRI <span>GYM</span></div>
+              <div class="logo-slogan">FOCO • DISCIPLINA • RESULTADOS</div>
+            </div>
+          </a>
+          <p>O mais novo e moderno centro de treinamento em Cosmorama-SP. Foco • Disciplina • Resultados.</p>
+          <div class="footer-socials">
+            <a href="https://www.instagram.com/magrigym/" target="_blank" class="social-btn"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-column">
+          <h4>Navegação</h4>
+          <ul class="footer-links">
+            <li><a href="#hero">Início</a></li>
+            <li><a href="#about">Sobre</a></li>
+            <li><a href="#programs">Modalidades</a></li>
+            <li><a href="#why-us">Diferenciais</a></li>
+            <li><a href="#pricing">Planos</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Modalidades</h4>
+          <ul class="footer-links">
+            <li><a href="#programs">Musculação</a></li>
+            <li><a href="#programs">Bodybuilding Pro</a></li>
+            <li><a href="#programs">Treino Funcional</a></li>
+            <li><a href="#programs">HIIT & Cardio</a></li>
+            <li><a href="#programs">Emagrecimento</a></li>
+          </ul>
+        </div>
+
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 MAGRI GYM - Cosmorama-SP. Todos os direitos reservados. Foco • Disciplina • Resultados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL: PRE-MATRICULA VIP -->
+  <div class="modal-overlay" id="join-modal">
+    <div class="modal-container">
+      <button class="modal-close">&times;</button>
+      <div class="modal-header">
+        <h3>Pré-Matrícula <span class="text-gradient">MAGRI GYM</span></h3>
+        <p>Preencha os dados abaixo para garantir 50% de desconto no Lote Fundador.</p>
+      </div>
+      <form class="modal-form">
+        <div class="form-group">
+          <label>Nome Completo</label>
+          <input type="text" class="form-control" placeholder="Seu nome completo" required>
+        </div>
+        <div class="form-group">
+          <label>E-mail</label>
+          <input type="email" class="form-control" placeholder="seuemail@exemplo.com" required>
+        </div>
+        <div class="form-group">
+          <label>WhatsApp / Telefone</label>
+          <input type="tel" class="form-control" placeholder="(17) 99999-9999" required>
+        </div>
+        <div class="form-group">
+          <label>Escolha o Plano de Interesse</label>
+          <select class="form-control">
+            <option>Plano MAGRI VIP (Recomendado)</option>
+            <option>Plano Black Elite</option>
+            <option>Plano Fit</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">
+          <i class="fas fa-bolt"></i> Garanta Seu Desconto
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: AGENDAR VISITA -->
+  <div class="modal-overlay" id="tour-modal">
+    <div class="modal-container">
+      <button class="modal-close">&times;</button>
+      <div class="modal-header">
+        <h3>Conheça as <span class="text-gradient">Obras da MAGRI</span></h3>
+        <p>Agende uma conversa e acompanhe de perto o projeto em Cosmorama-SP.</p>
+      </div>
+      <form class="modal-form">
+        <div class="form-group">
+          <label>Nome Completo</label>
+          <input type="text" class="form-control" placeholder="Seu nome" required>
+        </div>
+        <div class="form-group">
+          <label>WhatsApp</label>
+          <input type="tel" class="form-control" placeholder="(17) 99999-9999" required>
+        </div>
+        <div class="form-group">
+          <label>Melhor Período</label>
+          <select class="form-control">
+            <option>Manhã (08:00 às 12:00)</option>
+            <option>Tarde (12:00 às 18:00)</option>
+            <option>Noite (18:00 às 21:00)</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">
+          <i class="fas fa-calendar-alt"></i> Confirmar Interesse
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: DETALHES DO PROGRAMA -->
+  <div class="modal-overlay" id="program-modal">
+    <div class="modal-container">
+      <button class="modal-close">&times;</button>
+      <div class="modal-header">
+        <h3 id="modal-program-title">Programa de Treino</h3>
+        <p id="modal-program-desc">Descrição do programa de treino.</p>
+      </div>
+      <div style="background: rgba(20, 15, 10, 0.6); padding: 16px; border-radius: var(--radius-sm); border: 1px solid var(--border-purple); margin-bottom: 20px;">
+        <h5 style="color: var(--secondary); margin-bottom: 8px;"><i class="fas fa-check-circle"></i> O Treino Inclui:</h5>
+        <ul style="color: var(--text-secondary); font-size: 0.9rem; margin-left: 20px;">
+          <li>Foco • Disciplina • Resultados</li>
+          <li>Ficha personalizada com acompanhamento técnico</li>
+          <li>Avaliações periódicas e ajustes de carga</li>
+        </ul>
+      </div>
+      <button class="btn btn-primary trigger-join" style="width: 100%;">
+        <i class="fas fa-dumbbell"></i> Fazer Pré-Matrícula
+      </button>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX MODAL FOR GALLERY -->
+  <div class="modal-overlay" id="lightbox-modal">
+    <div style="position: relative; max-width: 900px; width: 100%;">
+      <button class="modal-close" id="lightbox-close" style="top: -40px; right: 0; color: #FFF; font-size: 2rem;">&times;</button>
+      <img id="lightbox-img" src="" alt="Galeria MAGRI" style="width: 100%; max-height: 80vh; object-fit: contain; border-radius: var(--radius-md); border: 1px solid var(--border-purple-glow); box-shadow: 0 0 50px var(--glow);">
+    </div>
+  </div>
+
+  <!-- Custom Main JS -->
+  <script src="js/main.js"></script>
+</body>
+</html>
