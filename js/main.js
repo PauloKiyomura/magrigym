@@ -17,7 +17,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initFaqAccordion();
   initModalHandlers();
   initScrollReveals();
-  initBmiCalculator();
   initScrollToTop();
   initCookieBanner();
 });
