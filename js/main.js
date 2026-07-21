@@ -6,6 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initParticleCanvas();
   initMouseSpotlight();
   initStickyHeader();
+  initActiveNavSpy();
   initMobileDrawer();
   initStatsCounter();
   initGalleryFilter();
@@ -16,6 +17,9 @@ document.addEventListener('DOMContentLoaded', () => {
   initFaqAccordion();
   initModalHandlers();
   initScrollReveals();
+  initBmiCalculator();
+  initScrollToTop();
+  initCookieBanner();
 });
 
 /* ==========================================================================
@@ -217,6 +221,46 @@ function initStickyHeader() {
 }
 
 /* ==========================================================================
+   3B. DYNAMIC ACTIVE NAV SPY (HIGHLIGHT CURRENT VISIBLE SECTION)
+   ========================================================================== */
+function initActiveNavSpy() {
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-menu .nav-link, .drawer-menu .nav-link');
+
+  if (!sections.length || !navLinks.length) return;
+
+  const updateActiveNav = () => {
+    let currentSectionId = '';
+    const scrollPosition = window.scrollY + 220;
+
+    sections.forEach((section) => {
+      const sectionTop = section.offsetTop;
+      const sectionHeight = section.offsetHeight;
+      if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+        currentSectionId = section.getAttribute('id');
+      }
+    });
+
+    if (currentSectionId) {
+      navLinks.forEach((link) => {
+        const href = link.getAttribute('href');
+        if (href === `#${currentSectionId}`) {
+          link.classList.add('active');
+        } else {
+          link.classList.remove('active');
+        }
+      });
+    }
+  };
+
+  window.addEventListener('scroll', () => {
+    requestAnimationFrame(updateActiveNav);
+  }, { passive: true });
+
+  updateActiveNav();
+}
+
+/* ==========================================================================
    4. MOBILE NAV DRAWER & OVERLAY CLOSE HANDLER
    ========================================================================== */
 function initMobileDrawer() {
@@ -368,39 +412,63 @@ function initGalleryLightbox() {
    8. TESTIMONIAL CAROUSEL
    ========================================================================== */
 function initTestimonialCarousel() {
-  const track = document.querySelector('.testimonials-track');
+  const wrapper = document.querySelector('.testimonials-wrapper');
   const slides = document.querySelectorAll('.testimonial-slide');
   const dots = document.querySelectorAll('.carousel-dot');
 
-  if (!track || !slides.length) return;
+  if (!wrapper || !slides.length) return;
 
   let currentIndex = 0;
   let autoPlayTimer = null;
+  let isManualScrolling = false;
 
-  function updateCarousel(index) {
-    currentIndex = index;
-    track.style.transform = `translate3d(-${currentIndex * 100}%, 0, 0)`;
+  function updateDots(activeIdx) {
     dots.forEach((dot, i) => {
-      dot.classList.toggle('active', i === currentIndex);
+      dot.classList.toggle('active', i === activeIdx);
     });
   }
 
+  function scrollToSlide(index) {
+    if (index < 0) index = slides.length - 1;
+    if (index >= slides.length) index = 0;
+    currentIndex = index;
+
+    const slide = slides[currentIndex];
+    if (slide) {
+      isManualScrolling = true;
+      wrapper.scrollTo({ left: slide.offsetLeft, behavior: 'smooth' });
+      setTimeout(() => { isManualScrolling = false; }, 400);
+    }
+    updateDots(currentIndex);
+  }
+
+  // Update dots when passing finger (scroll)
+  wrapper.addEventListener('scroll', () => {
+    if (isManualScrolling) return;
+    const scrollPos = wrapper.scrollLeft + wrapper.offsetWidth / 2;
+    slides.forEach((slide, idx) => {
+      if (scrollPos >= slide.offsetLeft && scrollPos < slide.offsetLeft + slide.offsetWidth) {
+        currentIndex = idx;
+        updateDots(idx);
+      }
+    });
+  }, { passive: true });
+
   dots.forEach((dot, i) => {
     dot.addEventListener('click', () => {
-      updateCarousel(i);
+      scrollToSlide(i);
       resetAutoPlay();
     });
   });
 
   function startAutoPlay() {
     autoPlayTimer = setInterval(() => {
-      const nextIndex = (currentIndex + 1) % slides.length;
-      updateCarousel(nextIndex);
+      scrollToSlide((currentIndex + 1) % slides.length);
     }, 5000);
   }
 
   function resetAutoPlay() {
-    clearInterval(autoPlayTimer);
+    if (autoPlayTimer) clearInterval(autoPlayTimer);
     startAutoPlay();
   }
 
@@ -423,8 +491,8 @@ function initPricingToggle() {
   let isAnnual = false;
 
   const prices = {
-    monthly: { starter: '$79', premium: '$149', elite: '$249' },
-    annual: { starter: '$59', premium: '$119', elite: '$199' }
+    monthly: { starter: 'R$ 99', premium: 'R$ 149', elite: 'R$ 229' },
+    annual: { starter: 'R$ 79', premium: 'R$ 119', elite: 'R$ 179' }
   };
 
   switchTrack.addEventListener('click', () => {
@@ -443,97 +511,78 @@ function initPricingToggle() {
 }
 
 /* ==========================================================================
-   9B. PRICING CAROUSEL SLIDER & SWIPE
+   9B. PRICING CAROUSEL SLIDER & FINGER SWIPE
    ========================================================================== */
 function initPricingCarousel() {
   const wrapper = document.querySelector('.pricing-carousel-wrapper');
-  const track = document.querySelector('.pricing-carousel-track');
   const cards = document.querySelectorAll('.pricing-carousel-track .pricing-card');
   const dots = document.querySelectorAll('.pricing-dot');
   const prevBtn = document.querySelector('.pricing-btn-prev');
   const nextBtn = document.querySelector('.pricing-btn-next');
 
-  if (!track || !cards.length) return;
+  if (!wrapper || !cards.length) return;
 
   let currentIndex = 0;
+  let isManualScrolling = false;
 
   function isMobileOrTablet() {
     return window.innerWidth <= 992;
   }
 
-  function updateCarousel(index) {
-    if (!isMobileOrTablet()) {
-      track.style.transform = 'none';
-      return;
-    }
-
-    if (index < 0) {
-      currentIndex = cards.length - 1;
-    } else if (index >= cards.length) {
-      currentIndex = 0;
-    } else {
-      currentIndex = index;
-    }
-
-    const cardWidth = wrapper.offsetWidth;
-    track.style.transform = `translate3d(-${currentIndex * cardWidth}px, 0, 0)`;
-
+  function updateDots(activeIdx) {
     dots.forEach((dot, i) => {
-      dot.classList.toggle('active', i === currentIndex);
+      dot.classList.toggle('active', i === activeIdx);
     });
   }
 
+  function scrollToCard(index) {
+    if (index < 0) index = cards.length - 1;
+    if (index >= cards.length) index = 0;
+    currentIndex = index;
+
+    if (isMobileOrTablet()) {
+      const card = cards[currentIndex];
+      if (card) {
+        isManualScrolling = true;
+        const targetLeft = card.offsetLeft - (wrapper.offsetWidth - card.offsetWidth) / 2;
+        wrapper.scrollTo({ left: targetLeft, behavior: 'smooth' });
+        setTimeout(() => { isManualScrolling = false; }, 400);
+      }
+    }
+    updateDots(currentIndex);
+  }
+
+  // Detect finger swipe scroll position on mobile
+  wrapper.addEventListener('scroll', () => {
+    if (!isMobileOrTablet() || isManualScrolling) return;
+    const scrollPos = wrapper.scrollLeft + wrapper.offsetWidth / 2;
+    cards.forEach((card, idx) => {
+      const cardStart = card.offsetLeft;
+      const cardEnd = cardStart + card.offsetWidth;
+      if (scrollPos >= cardStart && scrollPos < cardEnd) {
+        currentIndex = idx;
+        updateDots(idx);
+      }
+    });
+  }, { passive: true });
+
   if (prevBtn) {
     prevBtn.addEventListener('click', () => {
-      if (isMobileOrTablet()) updateCarousel(currentIndex - 1);
+      scrollToCard(currentIndex - 1);
     });
   }
 
   if (nextBtn) {
     nextBtn.addEventListener('click', () => {
-      if (isMobileOrTablet()) updateCarousel(currentIndex + 1);
+      scrollToCard(currentIndex + 1);
     });
   }
 
   dots.forEach((dot, i) => {
     dot.addEventListener('click', () => {
-      if (isMobileOrTablet()) updateCarousel(i);
+      scrollToCard(i);
     });
   });
-
-  // Touch Swipe Gesture Handling
-  let startX = 0;
-  let isDragging = false;
-
-  track.addEventListener('touchstart', (e) => {
-    if (!isMobileOrTablet()) return;
-    startX = e.touches[0].clientX;
-    isDragging = true;
-  }, { passive: true });
-
-  track.addEventListener('touchend', (e) => {
-    if (!isDragging || !isMobileOrTablet()) return;
-    isDragging = false;
-    const endX = e.changedTouches[0].clientX;
-    const diff = startX - endX;
-    if (Math.abs(diff) > 35) {
-      if (diff > 0) {
-        updateCarousel(currentIndex + 1);
-      } else {
-        updateCarousel(currentIndex - 1);
-      }
-    }
-  }, { passive: true });
-
-  let resizeTimer;
-  window.addEventListener('resize', () => {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => {
-      updateCarousel(currentIndex);
-    }, 150);
-  });
-
-  updateCarousel(0);
 }
 
 /* ==========================================================================
@@ -608,6 +657,13 @@ function initModalHandlers() {
     });
   });
 
+  // UX Keyboard handling: Close modals on Escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal-overlay').forEach((m) => m.classList.remove('active'));
+    }
+  });
+
   // Handle Form Submissions
   const forms = document.querySelectorAll('.modal-form, .newsletter-form, .contact-form');
   forms.forEach((form) => {
@@ -616,20 +672,22 @@ function initModalHandlers() {
       const submitBtn = form.querySelector('button[type="submit"]');
       if (submitBtn) {
         const originalText = submitBtn.innerHTML;
-        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processando...';
         submitBtn.disabled = true;
 
         setTimeout(() => {
-          submitBtn.innerHTML = '<i class="fas fa-check"></i> Success!';
+          submitBtn.innerHTML = '<i class="fas fa-check-circle"></i> Vaga Garantida com Sucesso!';
           submitBtn.style.background = 'linear-gradient(135deg, #10B981, #059669)';
+          submitBtn.style.borderColor = '#10B981';
 
           setTimeout(() => {
             document.querySelectorAll('.modal-overlay').forEach((m) => m.classList.remove('active'));
             submitBtn.innerHTML = originalText;
             submitBtn.style.background = '';
+            submitBtn.style.borderColor = '';
             submitBtn.disabled = false;
             form.reset();
-          }, 1500);
+          }, 1800);
         }, 1200);
       }
     });

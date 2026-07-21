@@ -1,0 +1,9 @@
+# MAGRI GYM Robots.txt - SEO Optimization for Google & Search Engines
+User-agent: *
+Allow: /
+Allow: /assets/
+Allow: /css/
+Allow: /js/
+
+# Sitemap Location
+Sitemap: https://magrigym.com.br/sitemap.xml

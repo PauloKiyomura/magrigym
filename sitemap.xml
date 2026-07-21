@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://magrigym.com.br/</loc>
+    <lastmod>2026-07-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://magrigym.com.br/assets/images/magrigym.png</image:loc>
+      <image:title>MAGRI GYM Cosmorama-SP - Alta Performance</image:title>
+      <image:caption>Academia MAGRI GYM em Cosmorama-SP. Foco • Disciplina • Resultados.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://magrigym.com.br/assets/images/magri-official-logo.png</image:loc>
+      <image:title>MAGRI GYM Logo Oficial</image:title>
+    </image:image>
+  </url>
+</urlset>
